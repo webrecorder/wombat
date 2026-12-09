@@ -7141,7 +7141,11 @@ Wombat.prototype.initFrameElementOverride = function($wbwindow) {
     // in order for "window.matchMedia('(prefers-color-scheme: dark|light)').matches" to return
     // expected value in $wbwindow, the colorScheme must be set on parent <iframe> element
     if ($wbwindow.frameElement && this.wb_info.colorScheme) {
-      $wbwindow.frameElement.style.colorScheme = this.wb_info.colorScheme;
+      const frameElement = $wbwindow.frameElement;
+      frameElement.style.colorScheme = this.wb_info.colorScheme;
+      $wbwindow.addEventListener('pagehide', () => {
+        frameElement.style.colorScheme = '';
+      });
     }
 
     try {
