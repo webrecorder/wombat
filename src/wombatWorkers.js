@@ -2,6 +2,11 @@
  * Mini wombat for performing URL rewriting within the
  * Web/Shared/Service Worker context
  * @param {Object} info
+ * @param {function(*): ?string} [info.rewrite_function] - optional URL
+ * rewriter, taking precedence over the prefix-based rewriting, for replay
+ * systems whose URLs are not built by prefixing the original URL. Mirrors
+ * `wb_info.rewrite_function`, which `Wombat.prototype.rewriteUrl` already
+ * honours in the page context.
  * @return {WBWombat}
  */
 function WBWombat(info) {
@@ -103,6 +108,9 @@ WBWombat.prototype.ensureURL = function(url, resolveAgainst) {
  * @return {string}
  */
 WBWombat.prototype.rewriteURL = function(url) {
+  if (this.info.rewrite_function) {
+    return this.info.rewrite_function(url);
+  }
   var rwURL = this.ensureURL(url, this.info.originalURL);
   if (!rwURL) return url;
   if (this.prefixMod) {
