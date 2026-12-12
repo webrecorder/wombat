@@ -4816,16 +4816,24 @@ Wombat.prototype.initHTTPOverrides = function() {
     this.utilFns.XHRopen = origOpen;
     this.utilFns.XHRsend = origSend;
 
-    var orig_get_readyState = this.getOrigGetter(this.$wbwindow.XMLHttpRequest.prototype, 'readyState');
+    var orig_get_readyState = this.getOrigGetter(
+      this.$wbwindow.XMLHttpRequest.prototype,
+      'readyState'
+    );
 
-    var readyState_getter = function () {
+    var readyState_getter = function() {
       if (this.__WB_xhr_readyState) {
         return this.__WB_xhr_readyState;
       }
       return orig_get_readyState.call(this);
-    }
+    };
 
-    this.defProp(this.$wbwindow.XMLHttpRequest.prototype, "readyState", undefined, readyState_getter);
+    this.defProp(
+      this.$wbwindow.XMLHttpRequest.prototype,
+      'readyState',
+      undefined,
+      readyState_getter
+    );
 
     this.$wbwindow.XMLHttpRequest.prototype.open = function() {
       this.__WB_xhr_open_arguments = arguments;
