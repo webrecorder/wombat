@@ -4013,7 +4013,7 @@ Wombat.prototype.overrideAnUIEvent = function(which) {
   this.$wbwindow[which] = (function(EventConstructor) {
     return function NewEventConstructor(type, origInit) {
       wombat.domConstructorErrorChecker(this, which, arguments);
-      const init = {...origInit};
+      const init = { ...origInit };
       if (init) {
         if (init.view != null) {
           init.view = wombat.proxyToObj(init.view);
