@@ -4011,8 +4011,9 @@ Wombat.prototype.overrideAnUIEvent = function(which) {
     };
   }
   this.$wbwindow[which] = (function(EventConstructor) {
-    return function NewEventConstructor(type, init) {
+    return function NewEventConstructor(type, origInit) {
       wombat.domConstructorErrorChecker(this, which, arguments);
+      const init = {...origInit};
       if (init) {
         if (init.view != null) {
           init.view = wombat.proxyToObj(init.view);
@@ -6313,6 +6314,8 @@ Wombat.prototype.initUIEventsOverrides = function() {
   this.overrideAnUIEvent('TouchEvent');
   this.overrideAnUIEvent('FocusEvent');
   this.overrideAnUIEvent('KeyboardEvent');
+  this.overrideAnUIEvent('DragEvent');
+  this.overrideAnUIEvent('PointerEvent');
   this.overrideAnUIEvent('WheelEvent');
   this.overrideAnUIEvent('InputEvent');
   this.overrideAnUIEvent('CompositionEvent');
